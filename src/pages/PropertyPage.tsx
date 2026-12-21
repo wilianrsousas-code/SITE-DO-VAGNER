@@ -8,7 +8,6 @@ import { WhatsAppIcon } from "../components/SocialIcons";
 const Gallery: React.FC<{ photos: { src: string; label: string }[]; name: string }> = ({ photos, name }) => {
   const [index, setIndex] = useState(0);
   const count = photos.length;
-  useEffect(() => setIndex(0), [photos]);
 
   if (count === 0) {
     return (
@@ -18,7 +17,7 @@ const Gallery: React.FC<{ photos: { src: string; label: string }[]; name: string
       </div>
     );
   }
-  const current = photos[index];
+  const current = photos[Math.min(index, count - 1)];
   return (
     <figure className="relative h-full min-h-[280px] w-full bg-[#0B1E3D]">
       <img src={current.src} alt={current.label} className="absolute inset-0 h-full w-full object-cover" />
@@ -147,7 +146,7 @@ export const PropertyPage: React.FC<{ id: string }> = ({ id }) => {
         </div>
 
         <div className="relative min-h-[320px] lg:min-h-[520px]">
-          <Gallery photos={photos} name={item.name} />
+          <Gallery key={item.id} photos={photos} name={item.name} />
         </div>
       </div>
 
