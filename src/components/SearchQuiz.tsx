@@ -39,7 +39,7 @@ export const SearchQuiz: React.FC = () => {
 
   return (
     <section id="busca" className="scroll-mt-20 bg-[#F8FBFF] py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#9A7B3C]">{quiz.kicker}</p>
         <h2 className="mt-3 max-w-2xl font-editorial text-3xl sm:text-4xl font-semibold text-[#0F2952] text-balance">
           {quiz.title}

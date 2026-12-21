@@ -5,7 +5,7 @@ export const AboutSection: React.FC = () => {
   const { about, brand } = siteConfig;
   return (
     <section id="sobre" className="scroll-mt-20 bg-white py-20 sm:py-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <img
             src={brand.portraitSrc}

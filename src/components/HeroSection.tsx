@@ -13,7 +13,7 @@ export const HeroSection: React.FC = () => {
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[520px] rounded-full bg-[#D4AF6A]/10 blur-[120px]"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12 lg:py-24">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-12 lg:py-16">
         <div className="lg:col-span-7">
           <p className="text-xs sm:text-sm font-medium tracking-[0.18em] uppercase text-[#D4AF6A]">
             {hero.kicker}
@@ -27,7 +27,7 @@ export const HeroSection: React.FC = () => {
 
           <div className="mt-9 flex flex-col sm:flex-row gap-3">
             <a
-              href="#busca"
+              href="#imoveis"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D4AF6A] px-7 py-4 text-sm font-semibold text-[#0B1E3D] hover:bg-[#e2c389] transition-colors"
             >
               {hero.primaryCta}
@@ -50,7 +50,7 @@ export const HeroSection: React.FC = () => {
         </div>
 
         <div className="lg:col-span-5">
-          <figure className="relative mx-auto max-w-sm lg:max-w-none">
+          <figure className="relative mx-auto max-w-xs sm:max-w-sm">
             <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] border border-[#D4AF6A]/30" />
             <img
               src={brand.portraitSrc}

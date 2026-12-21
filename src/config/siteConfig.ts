@@ -47,6 +47,8 @@ export interface DevelopmentItem {
   builder: string;
   neighborhood: string;
   status: "disponivel" | "vendido";
+  /** Tipo de unidade, como aparece no material da construtora. */
+  propertyType: string;
   /** Uma linha sobre o empreendimento, sem preço. */
   summary: string;
   highlights: string[];
@@ -109,8 +111,8 @@ export const siteConfig = {
     kicker: "Casas e apartamentos · São Paulo e Franco da Rocha",
     headline: "Seu próximo imóvel começa com uma boa conversa.",
     subtitle:
-      "Responda quatro perguntas rápidas e mande para o Vagner no WhatsApp. Ele volta com as opções que cabem no seu momento e faz a simulação com você.",
-    primaryCta: "Começar minha busca",
+      "Veja os empreendimentos que o Vagner atende ou monte sua busca em quatro perguntas. Ele volta pelo WhatsApp com as opções que cabem no seu momento e faz a simulação com você.",
+    primaryCta: "Ver imóveis",
     secondaryCta: "Falar direto no WhatsApp",
   },
 
@@ -173,6 +175,7 @@ export const siteConfig = {
     items: [
       {
         id: "eco-vic-horizonte",
+        propertyType: "Apartamento",
         name: "Eco Vic Horizonte",
         region: "franco-da-rocha",
         builder: "VIC",
@@ -203,6 +206,7 @@ export const siteConfig = {
       },
       {
         id: "longitude-estacao-freguesia",
+        propertyType: "Apartamento",
         name: "Longitude Estação Freguesia",
         region: "sao-paulo",
         builder: "Longitude",
@@ -230,6 +234,7 @@ export const siteConfig = {
       },
       {
         id: "longitude-tiete",
+        propertyType: "Studio e apartamento",
         name: "Longitude Tietê",
         region: "sao-paulo",
         builder: "Longitude",
@@ -256,12 +261,13 @@ export const siteConfig = {
       },
       {
         id: "longitude-rio-branco",
+        propertyType: "Unidade residencial",
         name: "Longitude Rio Branco",
         region: "sao-paulo",
         builder: "Longitude",
         neighborhood: "Rio Branco · São Paulo",
         status: "disponivel",
-        summary: "Apartamentos com financiamento pela CAIXA, na região central de São Paulo.",
+        summary: "Unidades com financiamento pela CAIXA, na região central de São Paulo.",
         highlights: [
           "Minha Casa Minha Vida (CAIXA)",
           "Unidades HIS 1 e HIS 2 (Prefeitura de São Paulo)",
@@ -284,6 +290,7 @@ export const siteConfig = {
       },
       {
         id: "longitude-estacao-tucuruvi",
+        propertyType: "Studio",
         name: "Longitude Estação Tucuruvi",
         region: "sao-paulo",
         builder: "Longitude",
@@ -309,12 +316,13 @@ export const siteConfig = {
       },
       {
         id: "longitude-citta",
+        propertyType: "Unidade residencial",
         name: "Longitude Città",
         region: "sao-paulo",
         builder: "Longitude",
         neighborhood: "São Paulo",
         status: "disponivel",
-        summary: "Apartamentos com financiamento pela CAIXA.",
+        summary: "Unidades residenciais com financiamento pela CAIXA.",
         highlights: [
           "Minha Casa Minha Vida (CAIXA)",
           "Unidades HIS 1, HIS 2 e HMP (Prefeitura de São Paulo)",
@@ -333,6 +341,7 @@ export const siteConfig = {
       },
       {
         id: "eco-vic-panorama",
+        propertyType: "Apartamento",
         name: "Eco Vic Panorama",
         region: "franco-da-rocha",
         builder: "VIC",
