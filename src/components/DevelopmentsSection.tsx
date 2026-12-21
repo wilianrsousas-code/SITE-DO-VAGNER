@@ -20,6 +20,7 @@ export const ListingCard: React.FC<{ item: DevelopmentItem; now: Date }> = ({ it
         {cover ? (
           <img
             src={cover}
+            referrerPolicy="no-referrer"
             alt={isArt ? `Arte da campanha do ${item.name}` : `Imagem ilustrativa do ${item.name}`}
             loading="lazy"
             decoding="async"
@@ -43,6 +44,9 @@ export const ListingCard: React.FC<{ item: DevelopmentItem; now: Date }> = ({ it
             <Images className="h-3.5 w-3.5" aria-hidden="true" />
             {photos.length} fotos
           </span>
+        )}
+        {cover && !isArt && item.imageNote && (
+          <span className="absolute right-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] text-white">Imagem ilustrativa</span>
         )}
         {item.status === "vendido" && (
           <span className="absolute left-3 top-3 rounded-full bg-[#9B1C1C] px-3 py-1 text-xs font-semibold text-white">100% vendido</span>
