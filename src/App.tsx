@@ -17,6 +17,9 @@ const HOME_TITLE = "Vagner Costa | Corretor de Imóveis em São Paulo e Franco d
 const HomePage: React.FC = () => {
   useEffect(() => {
     document.title = HOME_TITLE;
+    // Ao abrir um link como /#imoveis direto, rola até a seção depois que ela existe.
+    const hash = window.location.hash.slice(1);
+    if (hash) requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView());
   }, []);
   return (
     <>
