@@ -54,8 +54,14 @@ const CardMedia: React.FC<{ item: DevelopmentItem; active: boolean }> = ({ item,
   return (
     <div className="flex h-full w-full flex-col justify-end bg-gradient-to-br from-[#0F2952] to-[#1B3B6F] p-6 text-white">
       <span className="text-xs tracking-[0.2em] uppercase text-[#D4AF6A]">{item.builder}</span>
-      <span className="mt-1 font-editorial text-3xl font-semibold leading-tight">{item.name}</span>
-      <span className="mt-2 text-xs text-white/70">Peça fotos e plantas ao Vagner</span>
+      <span className="mt-3 flex flex-wrap gap-2">
+        {item.programTags.map((tag) => (
+          <span key={tag} className="rounded-full bg-white/10 px-3 py-1 text-xs text-white/90">
+            {tag}
+          </span>
+        ))}
+      </span>
+      <span className="mt-3 text-xs text-white/70">Peça fotos e plantas ao Vagner</span>
     </div>
   );
 };
