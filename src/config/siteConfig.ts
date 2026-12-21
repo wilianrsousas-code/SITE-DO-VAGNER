@@ -1,16 +1,16 @@
 /**
- * CONFIGURAÇÃO CENTRAL — VAGNER COSTA | SOLUÇÕES IMOBILIÁRIAS
- * CRECI 270 543-F · WhatsApp (11) 93342-7170
+ * CONFIGURAÇÃO CENTRAL — VAGNER COSTA | CORRETOR DE IMÓVEIS
+ *
+ * Tudo o que aparece no site sai deste arquivo. Para mudar um texto, um preço
+ * ou uma data, mude aqui.
+ *
+ * REGRA DOS PREÇOS: um preço de campanha só aparece no site enquanto a data de
+ * hoje estiver entre `campaign.validFrom` e `campaign.validUntil`. Sem data, ou
+ * com a data vencida, o site esconde os valores e a arte da campanha e mostra
+ * "peça a tabela atual". Assim nenhum preço velho fica no ar.
+ *
+ * Procure por [CONFIRMAR] para ver o que ainda precisa de um dado real.
  */
-
-export interface PropertyCategory {
-  id: string;
-  number: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  whatsappMessage: string;
-}
 
 export interface PriceCondition {
   label: string;
@@ -19,653 +19,462 @@ export interface PriceCondition {
   detail: string;
 }
 
+export interface Campaign {
+  /** Nome da campanha, como aparece no material da construtora. */
+  name: string;
+  /** Primeiro dia da condição, no formato AAAA-MM-DD. Vazio = não confirmado. */
+  validFrom: string;
+  /** Último dia da condição, no formato AAAA-MM-DD. Vazio = não confirmado. */
+  validUntil: string;
+  /** Resumo curto dos valores, mostrado no card. */
+  priceHighlight: string;
+  conditions: PriceCondition[];
+  /** Arte oficial da campanha (mostrada só enquanto a campanha vale). */
+  artSrc?: string;
+}
+
 export interface DevelopmentGalleryImage {
   src: string;
   label: string;
-  category: string;
 }
+
+export type RegionId = "sao-paulo" | "franco-da-rocha";
 
 export interface DevelopmentItem {
   id: string;
   name: string;
-  line: "longitude" | "franco-da-rocha";
+  region: RegionId;
   builder: string;
-  region: string;
-  badge: string;
-  priceHighlight: string;
-  conditionSummary: string;
-  description: string;
-  conditions: PriceCondition[];
+  neighborhood: string;
+  status: "disponivel" | "vendido";
+  /** Tipo de unidade, como aparece no material da construtora. */
+  propertyType: string;
+  /** Uma linha sobre o empreendimento, sem preço. */
+  summary: string;
   highlights: string[];
   programTags: string[];
-  imageSrc: string;
-  imageAlt: string;
-  imagePosition?: string;
-  soldOut?: boolean;
+  campaign?: Campaign;
+  coverSrc?: string;
   gallery?: DevelopmentGalleryImage[];
-  whatsappMessage: string;
 }
 
-export interface JourneyStep {
-  number: string;
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface QuizOption {
+  id: string;
+  label: string;
+  /** Como a resposta entra na mensagem de WhatsApp. */
+  messageText: string;
+}
+
+export interface QuizQuestion {
+  id: "tipo" | "regiao" | "prazo" | "fgts";
+  question: string;
+  options: QuizOption[];
+}
+
+export interface StepItem {
   title: string;
   description: string;
 }
 
-export interface SiteConfig {
-  brand: {
-    name: string;
-    shortName: string;
-    roleTitle: string;
-    concept: string;
-    motto: string;
-    fullTitle: string;
-    creci: string;
-    locationLabel: string;
-    logoFullSrc: string;
-    logoEmblemSrc: string;
-  };
-  contact: {
-    whatsappNumber: string;
-    whatsappDisplay: string;
-    defaultWhatsappMessage: string;
-    instagramUrl: string;
-    instagramHandle: string;
-    email: string;
-  };
-  professionalInfo: {
-    registrationLabel: string;
-    serviceNote: string;
-  };
-  hero: {
-    mottoHeadline: string;
-    headline: string;
-    subtitle: string;
-    primaryCta: string;
-    secondaryCta: string;
-    portraitImageSrc: string;
-    portraitImageAlt: string;
-    portraitCaption: string;
-  };
-  categoriesSection: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    items: PropertyCategory[];
-  };
-  developmentsSection: {
-    kicker: string;
-    title: string;
-    subtitle: string;
-    items: DevelopmentItem[];
-  };
-  about: {
-    kicker: string;
-    title: string;
-    description: string;
-    secondParagraph: string;
-    portraitImageSrc: string;
-    portraitImageAlt: string;
-    portraitCaption: string;
-  };
-  journey: {
-    kicker: string;
-    title: string;
-    steps: JourneyStep[];
-  };
-  finalCta: {
-    kicker: string;
-    headline: string;
-    description: string;
-    buttonLabel: string;
-  };
-  footer: {
-    disclaimer: string;
-    copyrightYear: number;
-  };
-}
-
-export const siteConfig: SiteConfig = {
+export const siteConfig = {
   brand: {
     name: "VAGNER COSTA",
     shortName: "Vagner Costa",
-    roleTitle: "CORRETOR DE IMÓVEIS",
-    concept: "SOLUÇÕES IMOBILIÁRIAS",
-    motto: "Realizando sonhos, mudando histórias.",
-    fullTitle: "VAGNER COSTA | CORRETOR DE IMÓVEIS",
+    roleTitle: "Corretor de Imóveis",
     creci: "CRECI 270 543-F",
-    locationLabel: "São Paulo e Região Metropolitana",
-    logoFullSrc: "/images/vagner-costa-logo.png",
-    logoEmblemSrc: "/images/vagner-costa-emblem.png",
+    motto: "Realizando sonhos, mudando histórias.",
+    logoFullSrc: "/images/vagner-costa-logo.webp",
+    logoEmblemSrc: "/images/vagner-costa-emblem.webp",
+    portraitSrc: "/images/vagner-costa-portrait.webp",
   },
 
   contact: {
     whatsappNumber: "5511933427170",
     whatsappDisplay: "(11) 93342-7170",
     defaultWhatsappMessage:
-      "Olá, Vagner! Visitei seu site e gostaria de fazer uma simulação e conhecer as opções de imóveis.",
-    instagramUrl:
-      "https://www.instagram.com/vagner_costa_corretor?rpxt=MTR6dmN1eTRtNDM1MQ==",
+      "Olá, Vagner! Vi seu site e quero conversar sobre um imóvel.",
+    instagramUrl: "https://www.instagram.com/vagner_costa_corretor/",
     instagramHandle: "@vagner_costa_corretor",
-    email: "ebenezer@contato.com.br",
-  },
-
-  professionalInfo: {
-    registrationLabel: "Vagner Costa · Corretor de Imóveis · CRECI 270 543-F",
-    serviceNote:
-      "Casas na planta · Casas prontas · Apartamentos na planta · Apartamentos prontos",
+    /**
+     * [CONFIRMAR] O e-mail antigo (ebenezer@contato.com.br) parecia não ser do
+     * Vagner. Fica vazio até ter o e-mail certo; vazio, o site não mostra.
+     */
+    email: "",
   },
 
   hero: {
-    mottoHeadline: "Seu próximo endereço merece uma boa conversa.",
-    headline: "Realizando sonhos, mudando histórias.",
+    kicker: "Casas e apartamentos · São Paulo e Franco da Rocha",
+    headline: "Seu próximo imóvel começa com uma boa conversa.",
     subtitle:
-      "Consultoria imobiliária dedicada para você conquistar casas na planta, casas prontas, apartamentos na planta e apartamentos prontos com condições claras e simulação personalizada.",
-    primaryCta: "FAZER UMA SIMULAÇÃO NO WHATSAPP",
-    secondaryCta: "VER EMPREENDIMENTOS",
-    portraitImageSrc: "/images/vagner-costa-portrait.png",
-    portraitImageAlt: "Vagner Costa — Corretor de Imóveis",
-    portraitCaption: "Vagner Costa · Corretor de Imóveis",
+      "Veja os empreendimentos que o Vagner atende ou monte sua busca em quatro perguntas. Ele volta pelo WhatsApp com as opções que cabem no seu momento e faz a simulação com você.",
+    primaryCta: "Ver imóveis",
+    secondaryCta: "Falar direto no WhatsApp",
   },
 
-  categoriesSection: {
-    kicker: "ATUAÇÃO IMOBILIÁRIA",
-    title: "Soluções completas para morar ou investir.",
-    subtitle:
-      "Atendimento direto com Vagner Costa para encontrar o imóvel ideal de acordo com o seu planejamento familiar e financeiro.",
-    items: [
+  quiz: {
+    kicker: "Monte sua busca",
+    title: "Quatro perguntas, e o Vagner já sabe por onde começar.",
+    privacyNote:
+      "Nada do que você marca aqui fica guardado no site. As respostas viram uma mensagem que você mesmo envia pelo WhatsApp.",
+    questions: [
       {
-        id: "casas-na-planta",
-        number: "01",
-        title: "Casas na Planta",
-        subtitle: "Planejamento e valorização",
-        description:
-          "Projetos residenciais com condições facilitadas durante o período de obras para planejar sua mudança com tranquilidade.",
-        whatsappMessage:
-          "Olá, Vagner! Vi seu site e gostaria de conhecer as opções de CASAS NA PLANTA.",
+        id: "tipo",
+        question: "O que você procura?",
+        options: [
+          { id: "apto-planta", label: "Apartamento na planta", messageText: "um apartamento na planta" },
+          { id: "apto-pronto", label: "Apartamento pronto", messageText: "um apartamento pronto" },
+          { id: "casa-planta", label: "Casa na planta", messageText: "uma casa na planta" },
+          { id: "casa-pronta", label: "Casa pronta", messageText: "uma casa pronta" },
+        ],
       },
       {
-        id: "casas-prontas",
-        number: "02",
-        title: "Casas Prontas",
-        subtitle: "Mudança com praticidade",
-        description:
-          "Imóveis prontos para morar, ideais para quem busca espaço, privacidade e definição imediata do novo lar.",
-        whatsappMessage:
-          "Olá, Vagner! Vi seu site e gostaria de conhecer as opções de CASAS PRONTAS.",
+        id: "regiao",
+        question: "Em qual região?",
+        options: [
+          { id: "sp", label: "São Paulo (capital)", messageText: "em São Paulo (capital)" },
+          { id: "franco", label: "Franco da Rocha", messageText: "em Franco da Rocha" },
+          { id: "aberto", label: "Aceito sugestões", messageText: "e aceito sugestões de região" },
+        ],
       },
       {
-        id: "apartamentos-na-planta",
-        number: "03",
-        title: "Apartamentos na Planta",
-        subtitle: "Financiamento e lazer",
-        description:
-          "Lançamentos e empreendimentos em construção pelo programa Minha Casa Minha Vida (CAIXA), com opções com e sem varanda e studios.",
-        whatsappMessage:
-          "Olá, Vagner! Vi seu site e gostaria de conhecer as opções de APARTAMENTOS NA PLANTA.",
+        id: "prazo",
+        question: "Para quando?",
+        options: [
+          { id: "logo", label: "O quanto antes", messageText: "Quero me mudar o quanto antes" },
+          { id: "meses", label: "Nos próximos meses", messageText: "Penso em comprar nos próximos meses" },
+          { id: "pesquisa", label: "Só estou pesquisando", messageText: "Por enquanto estou pesquisando" },
+        ],
       },
       {
-        id: "apartamentos-prontos",
-        number: "04",
-        title: "Apartamentos Prontos",
-        subtitle: "Conforto e conveniência",
-        description:
-          "Unidades prontas em condomínios estruturados para visitar, aprovar o financiamento e programar sua mudança.",
-        whatsappMessage:
-          "Olá, Vagner! Vi seu site e gostaria de conhecer as opções de APARTAMENTOS PRONTOS.",
+        id: "fgts",
+        question: "Pensa em usar o FGTS?",
+        options: [
+          { id: "sim", label: "Sim", messageText: "e penso em usar o FGTS" },
+          { id: "nao", label: "Não", messageText: "e não vou usar o FGTS" },
+          { id: "nao-sei", label: "Não sei se posso", messageText: "e não sei se posso usar o FGTS" },
+        ],
       },
-    ],
+    ] as QuizQuestion[],
+    sendLabel: "Enviar para o Vagner no WhatsApp",
   },
 
-  developmentsSection: {
-    kicker: "PORTFÓLIO DE EMPREENDIMENTOS",
-    title: "Oportunidades selecionadas para você.",
+  developments: {
+    kicker: "Empreendimentos",
+    title: "Onde o Vagner atende hoje.",
     subtitle:
-      "Clique em qualquer empreendimento abaixo para visualizar os detalhes, condições de compra e solicitar sua simulação personalizada com Vagner Costa.",
+      "Valores de campanha mudam com frequência. Quando uma condição está valendo, ela aparece aqui com a data. Fora disso, peça a tabela atual.",
+    regionLabels: {
+      "sao-paulo": "São Paulo · Longitude",
+      "franco-da-rocha": "Franco da Rocha · VIC",
+    } as Record<RegionId, string>,
     items: [
+      {
+        id: "eco-vic-horizonte",
+        propertyType: "Apartamento",
+        name: "Eco Vic Horizonte",
+        region: "franco-da-rocha",
+        builder: "VIC",
+        neighborhood: "Vila Santista · Franco da Rocha",
+        status: "disponivel",
+        summary:
+          "Condomínio fechado na Av. Pref. Ângelo Celeguim, 1170, perto do centro, da estação de trem e do shopping.",
+        highlights: [
+          "Plantas com varanda ou com área privativa no térreo",
+          "Portaria com biometria e vagas demarcadas",
+          "Piscina, espaço gourmet, salão de festas, salão de jogos, fitness, pet place, redário e playground",
+          "Lazer entregue decorado e mobiliado",
+        ],
+        programTags: ["Lançamento", "Lazer completo"],
+        coverSrc: "/images/vic/horizonte/lazer-geral.webp",
+        gallery: [
+          { src: "/images/vic/horizonte/lazer-geral.webp", label: "Implantação e lazer" },
+          { src: "/images/vic/horizonte/fachada-diurna.webp", label: "Fachada diurna" },
+          { src: "/images/vic/horizonte/fachada-noturna.webp", label: "Fachada noturna" },
+          { src: "/images/vic/horizonte/portaria.webp", label: "Portaria com biometria" },
+          { src: "/images/vic/horizonte/piscina.webp", label: "Piscina adulto e infantil" },
+          { src: "/images/vic/horizonte/espaco-gourmet.webp", label: "Espaço gourmet" },
+          { src: "/images/vic/horizonte/salao-de-festas.webp", label: "Salão de festas" },
+          { src: "/images/vic/horizonte/espaco-fitness.webp", label: "Espaço fitness" },
+          { src: "/images/vic/horizonte/planta-tipo.webp", label: "Planta tipo com varanda" },
+          { src: "/images/vic/horizonte/planta-terreo.webp", label: "Planta térreo com área privativa" },
+        ],
+      },
       {
         id: "longitude-estacao-freguesia",
-        name: "Longitude | Estação Freguesia",
-        line: "longitude",
+        propertyType: "Apartamento",
+        name: "Longitude Estação Freguesia",
+        region: "sao-paulo",
         builder: "Longitude",
-        region: "Freguesia · São Paulo, SP",
-        badge: "Esquenta Blue Friday",
-        priceHighlight: "A partir de R$ 209 mil",
-        conditionSummary: "Opções sem varanda (R$ 209 mil / R$ 215 mil) e com varanda (R$ 219 mil)",
-        description:
-          "Empreendimento residencial Longitude | Estação Freguesia com condições especiais de campanha e enquadramento no programa Minha Casa Minha Vida (CAIXA) — HIS 1 e 2. Excelente oportunidade com opções de plantas com e sem varanda.",
-        conditions: [
-          {
-            label: "Unidade sem varanda (1ª condição)",
-            originalPrice: "de R$ 219 mil",
-            price: "R$ 209 mil",
-            detail: "Sem varanda · Condição promocional",
-          },
-          {
-            label: "Unidade sem varanda (2ª condição)",
-            originalPrice: "de R$ 229 mil",
-            price: "R$ 215 mil",
-            detail: "Sem varanda · Condição promocional",
-          },
-          {
-            label: "Unidade com varanda",
-            originalPrice: "de R$ 229 mil",
-            price: "R$ 219 mil",
-            detail: "Com varanda · Condição promocional",
-          },
-        ],
+        neighborhood: "Freguesia · São Paulo",
+        status: "disponivel",
+        summary: "Apartamentos com e sem varanda, com financiamento pela CAIXA.",
         highlights: [
-          "Financiamento pelo programa Minha Casa Minha Vida (CAIXA)",
-          "Enquadramento HIS 1 e HIS 2 (Habitação de Interesse Social — Prefeitura de São Paulo)",
-          "Opções de unidades sem varanda e com varanda",
-          "Descontos especiais de tabela (de R$ 219 mil por R$ 209 mil)",
+          "Opções de planta com e sem varanda",
+          "Minha Casa Minha Vida (CAIXA)",
+          "Unidades HIS 1 e HIS 2 (Prefeitura de São Paulo)",
         ],
-        programTags: ["Minha Casa Minha Vida", "CAIXA", "HIS 1 e 2"],
-        imageSrc: "/assets/aistudio/WhatsApp_Image_2026-11-01_at_21.38.57__1__ba228cae.jpeg",
-        imageAlt: "Empreendimento Longitude Estação Freguesia — A partir de R$ 209 mil",
-        imagePosition: "object-center",
-        whatsappMessage:
-          "Olá, Vagner! Vi no seu site o empreendimento LONGITUDE | ESTAÇÃO FREGUESIA (a partir de R$ 209 mil) e gostaria de fazer uma simulação.",
+        programTags: ["Minha Casa Minha Vida", "HIS 1 e 2"],
+        campaign: {
+          name: "Esquenta Blue Friday",
+          validFrom: "", // [CONFIRMAR] primeiro dia da campanha
+          validUntil: "", // [CONFIRMAR] último dia da campanha
+          priceHighlight: "A partir de R$ 209 mil",
+          artSrc: "/assets/aistudio/WhatsApp_Image_2026-11-01_at_21.38.57__1__ba228cae.jpeg",
+          conditions: [
+            { label: "Sem varanda", originalPrice: "de R$ 219 mil", price: "R$ 209 mil", detail: "Condição de campanha" },
+            { label: "Sem varanda", originalPrice: "de R$ 229 mil", price: "R$ 215 mil", detail: "Condição de campanha" },
+            { label: "Com varanda", originalPrice: "de R$ 229 mil", price: "R$ 219 mil", detail: "Condição de campanha" },
+          ],
+        },
       },
       {
         id: "longitude-tiete",
+        propertyType: "Studio e apartamento",
         name: "Longitude Tietê",
-        line: "longitude",
+        region: "sao-paulo",
         builder: "Longitude",
-        region: "Tietê · São Paulo, SP",
-        badge: "Esquenta Blue Friday",
-        priceHighlight: "Studios R$ 189 mil · Aptos R$ 229 mil",
-        conditionSummary: "Studios Mód 1 por R$ 189 mil e apartamentos sem varanda por R$ 229 mil",
-        description:
-          "O Longitude Tietê reúne praticidade urbana e condições diferenciadas pelo Minha Casa Minha Vida (CAIXA) — HIS 2. Conta com Studios (Mód 1) por R$ 189 mil e unidades residenciais sem varanda de R$ 244 mil por R$ 229 mil.",
-        conditions: [
-          {
-            label: "Studios Mód 1",
-            price: "R$ 189 mil",
-            detail: "Ideal para moradia prática ou investimento",
-          },
-          {
-            label: "Apartamento sem varanda",
-            originalPrice: "de R$ 244 mil",
-            price: "R$ 229 mil",
-            detail: "Desconto de R$ 15 mil na campanha",
-          },
-        ],
+        neighborhood: "Tietê · São Paulo",
+        status: "disponivel",
+        summary: "Studios e apartamentos sem varanda, com financiamento pela CAIXA.",
         highlights: [
-          "Studios Mód 1 a partir de R$ 189 mil",
-          "Apartamentos sem varanda de R$ 244 mil por R$ 229 mil",
-          "Financiamento CAIXA — Minha Casa Minha Vida",
-          "Unidades de Habitação de Interesse Social (HIS 2 — São Paulo)",
+          "Studios e apartamentos sem varanda",
+          "Minha Casa Minha Vida (CAIXA)",
+          "Unidades HIS 2 (Prefeitura de São Paulo)",
         ],
-        programTags: ["Minha Casa Minha Vida", "CAIXA", "HIS 2"],
-        imageSrc: "/assets/aistudio/WhatsApp_Image_2026-11-01_at_21.38.57__2__0b804795.jpeg",
-        imageAlt: "Empreendimento Longitude Tietê — Studios R$ 189 mil e Apartamentos R$ 229 mil",
-        imagePosition: "object-center",
-        whatsappMessage:
-          "Olá, Vagner! Vi no seu site o empreendimento LONGITUDE TIETÊ (Studios R$ 189 mil / Aptos R$ 229 mil) e gostaria de fazer uma simulação.",
+        programTags: ["Minha Casa Minha Vida", "HIS 2"],
+        campaign: {
+          name: "Esquenta Blue Friday",
+          validFrom: "", // [CONFIRMAR]
+          validUntil: "", // [CONFIRMAR]
+          priceHighlight: "Studios R$ 189 mil · Aptos R$ 229 mil",
+          artSrc: "/assets/aistudio/WhatsApp_Image_2026-11-01_at_21.38.57__2__0b804795.jpeg",
+          conditions: [
+            { label: "Studio (Mód 1)", price: "R$ 189 mil", detail: "Condição de campanha" },
+            { label: "Apartamento sem varanda", originalPrice: "de R$ 244 mil", price: "R$ 229 mil", detail: "Condição de campanha" },
+          ],
+        },
       },
       {
         id: "longitude-rio-branco",
+        propertyType: "Unidade residencial",
         name: "Longitude Rio Branco",
-        line: "longitude",
+        region: "sao-paulo",
         builder: "Longitude",
-        region: "Rio Branco · São Paulo, SP",
-        badge: "Financiamento 100%",
-        priceHighlight: "Unidades por R$ 249 mil",
-        conditionSummary: "Compra sem entrada com possibilidade de financiamento 100%",
-        description:
-          "O Longitude Rio Branco destaca-se pela condição especial de unidades promocionais por R$ 249 mil, oferecendo possibilidade de compra sem entrada com financiamento 100% pelo programa Minha Casa Minha Vida (CAIXA — HIS 1 e 2).",
-        conditions: [
-          {
-            label: "Unidades Promocionais",
-            price: "R$ 249 mil",
-            detail: "Compra sem entrada com financiamento 100% (*consulte condições)",
-          },
-        ],
+        neighborhood: "Rio Branco · São Paulo",
+        status: "disponivel",
+        summary: "Unidades com financiamento pela CAIXA, na região central de São Paulo.",
         highlights: [
-          "Possibilidade de compra sem entrada com financiamento 100%",
-          "Unidades promocionais por R$ 249 mil",
-          "Financiamento Minha Casa Minha Vida — CAIXA",
-          "Enquadramento HIS 1 e 2 — Prefeitura de São Paulo",
+          "Minha Casa Minha Vida (CAIXA)",
+          "Unidades HIS 1 e HIS 2 (Prefeitura de São Paulo)",
         ],
-        programTags: ["Sem Entrada · 100% Financiado", "Minha Casa Minha Vida", "HIS 1 e 2"],
-        imageSrc: "/assets/aistudio/WhatsApp_Image_2026-11-01_at_21.38.57_0ca626b0.jpeg",
-        imageAlt: "Empreendimento Longitude Rio Branco — Unidades por R$ 249 mil sem entrada",
-        imagePosition: "object-center",
-        whatsappMessage:
-          "Olá, Vagner! Vi no seu site o empreendimento LONGITUDE RIO BRANCO (R$ 249 mil com opção de compra sem entrada) e gostaria de fazer uma simulação.",
+        programTags: ["Minha Casa Minha Vida", "HIS 1 e 2"],
+        campaign: {
+          name: "Esquenta Blue Friday",
+          validFrom: "", // [CONFIRMAR]
+          validUntil: "", // [CONFIRMAR]
+          priceHighlight: "Unidades promocionais por R$ 249 mil",
+          artSrc: "/assets/aistudio/WhatsApp_Image_2026-11-01_at_21.38.57_0ca626b0.jpeg",
+          conditions: [
+            {
+              label: "Unidades promocionais",
+              price: "R$ 249 mil",
+              detail: "Compra sem entrada com financiamento 100% (consulte condições)",
+            },
+          ],
+        },
       },
       {
         id: "longitude-estacao-tucuruvi",
-        name: "Longitude | Estação Tucuruvi",
-        line: "longitude",
+        propertyType: "Studio",
+        name: "Longitude Estação Tucuruvi",
+        region: "sao-paulo",
         builder: "Longitude",
-        region: "Tucuruvi · Zona Norte, SP",
-        badge: "Esquenta Blue Friday",
-        priceHighlight: "Studios a partir de R$ 209 mil",
-        conditionSummary: "Localização estratégica no Tucuruvi com financiamento CAIXA (HIS 1 / HMP)",
-        description:
-          "Localizado na região do Tucuruvi, o Longitude | Estação Tucuruvi oferece studios a partir de R$ 209 mil com excelente potencial de mobilidade e valorização, contando com financiamento CAIXA pelo Minha Casa Minha Vida (HIS 1 e HMP).",
-        conditions: [
-          {
-            label: "Studios",
-            price: "A partir de R$ 209 mil",
-            detail: "Condição especial de campanha (*consulte condições)",
-          },
-        ],
+        neighborhood: "Tucuruvi · Zona Norte de São Paulo",
+        status: "disponivel",
+        summary: "Studios na Zona Norte, com financiamento pela CAIXA.",
         highlights: [
-          "Studios a partir de R$ 209 mil na Zona Norte (Tucuruvi)",
-          "Financiamento Minha Casa Minha Vida — CAIXA",
-          "Enquadramento HIS 1 e HMP — Prefeitura de São Paulo",
-          "Ideal para morar próximo à estação ou investir",
+          "Studios no Tucuruvi",
+          "Minha Casa Minha Vida (CAIXA)",
+          "Unidades HIS 1 e HMP (Prefeitura de São Paulo)",
         ],
-        programTags: ["Minha Casa Minha Vida", "CAIXA", "HIS 1 · HMP"],
-        imageSrc: "/assets/aistudio/WhatsApp_Image_2026-11-01_at_21.38.58__1__affe1269.jpeg",
-        imageAlt: "Empreendimento Longitude Estação Tucuruvi — Studios a partir de R$ 209 mil",
-        imagePosition: "object-center",
-        whatsappMessage:
-          "Olá, Vagner! Vi no seu site o empreendimento LONGITUDE | ESTAÇÃO TUCURUVI (Studios a partir de R$ 209 mil) e gostaria de fazer uma simulação.",
+        programTags: ["Minha Casa Minha Vida", "HIS 1 · HMP"],
+        campaign: {
+          name: "Esquenta Blue Friday",
+          validFrom: "", // [CONFIRMAR]
+          validUntil: "", // [CONFIRMAR]
+          priceHighlight: "Studios a partir de R$ 209 mil",
+          artSrc: "/assets/aistudio/WhatsApp_Image_2026-11-01_at_21.38.58__1__affe1269.jpeg",
+          conditions: [
+            { label: "Studios", price: "A partir de R$ 209 mil", detail: "Condição de campanha (consulte condições)" },
+          ],
+        },
       },
       {
         id: "longitude-citta",
+        propertyType: "Unidade residencial",
         name: "Longitude Città",
-        line: "longitude",
+        region: "sao-paulo",
         builder: "Longitude",
-        region: "São Paulo, SP",
-        badge: "Parcelamento em 60x",
-        priceHighlight: "A partir de R$ 199 mil",
-        conditionSummary: "Unidades a partir de R$ 199 mil com parcelamento em até 60x",
-        description:
-          "O Longitude Città oferece uma das condições mais acessíveis da campanha: unidades a partir de R$ 199 mil e facilidade de parcelamento em até 60x, com financiamento CAIXA pelo programa Minha Casa Minha Vida (HIS 1, HIS 2 e HMP).",
-        conditions: [
-          {
-            label: "Unidades Residenciais",
-            price: "A partir de R$ 199 mil",
-            detail: "Parcelamento facilitado em até 60x (*consulte condições)",
-          },
-        ],
+        neighborhood: "São Paulo",
+        status: "disponivel",
+        summary: "Unidades residenciais com financiamento pela CAIXA.",
         highlights: [
-          "Unidades a partir de R$ 199 mil",
-          "Condição especial com parcelamento em até 60x",
-          "Financiamento CAIXA — Minha Casa Minha Vida",
-          "Enquadramento HIS 1, HIS 2 e HMP — Prefeitura de São Paulo",
+          "Minha Casa Minha Vida (CAIXA)",
+          "Unidades HIS 1, HIS 2 e HMP (Prefeitura de São Paulo)",
         ],
-        programTags: ["Parcelamento em 60x", "Minha Casa Minha Vida", "HIS 1 e 2 · HMP"],
-        imageSrc: "/assets/aistudio/WhatsApp_Image_2026-11-01_at_21.38.58_4e87baf2.jpeg",
-        imageAlt: "Empreendimento Longitude Città — Unidades a partir de R$ 199 mil com parcelamento em 60x",
-        imagePosition: "object-center",
-        whatsappMessage:
-          "Olá, Vagner! Vi no seu site o empreendimento LONGITUDE CITTÀ (a partir de R$ 199 mil com parcelamento em 60x) e gostaria de fazer uma simulação.",
-      },
-      {
-        id: "eco-vic-horizonte",
-        name: "Eco Vic Horizonte",
-        line: "franco-da-rocha",
-        builder: "VIC",
-        region: "Vila Santista · Franco da Rocha, SP",
-        badge: "Lançamento",
-        priceHighlight: "Varanda ou Área Privativa",
-        conditionSummary: "Condomínio fechado com piscina e 13 itens de lazer perto do Centro e Estação",
-        description:
-          "Localizado na Av. Pref. Ângelo Celeguim, 1170 (Vila Santista, Franco da Rocha), próximo ao centro, estação de trem e shopping. Condomínio fechado com portaria por biometria, vagas demarcadas e lazer completo entregue decorado e mobiliado.",
-        conditions: [
-          {
-            label: "Apartamento Tipo e Térreo",
-            price: "Consulte simulação",
-            detail: "Opções com varanda ou área privativa (garden)",
-          },
-        ],
-        highlights: [
-          "Opção de varanda e opção de área privativa",
-          "Preparação para ar-condicionado no quarto de casal e tomada USB na sala",
-          "Bancada da cozinha em granito com cuba em inox e janelas em veneziana",
-          "Lazer completo: Piscina, Espaço Gourmet, Salão de Festas, Salão de Jogos, Fitness, Pet Place, Redário e Playground",
-        ],
-        programTags: ["Franco da Rocha", "Lazer Completo", "Portaria com Biometria"],
-        imageSrc: "/images/vic/horizonte/lazer-geral.webp",
-        imageAlt: "Empreendimento Eco Vic Horizonte em Franco da Rocha",
-        imagePosition: "object-center",
-        gallery: [
-          {
-            src: "/images/vic/horizonte/lazer-geral.webp",
-            label: "Implantação e Lazer Geral",
-            category: "Perspectiva",
-          },
-          {
-            src: "/images/vic/horizonte/fachada-diurna.webp",
-            label: "Fachada Diurna",
-            category: "Fachada",
-          },
-          {
-            src: "/images/vic/horizonte/fachada-noturna.webp",
-            label: "Fachada Noturna",
-            category: "Fachada",
-          },
-          {
-            src: "/images/vic/horizonte/portaria.webp",
-            label: "Portaria com Biometria",
-            category: "Conceito & Acesso",
-          },
-          {
-            src: "/images/vic/horizonte/piscina.webp",
-            label: "Piscina Adulto e Infantil",
-            category: "Lazer",
-          },
-          {
-            src: "/images/vic/horizonte/espaco-gourmet.webp",
-            label: "Espaço Gourmet",
-            category: "Lazer",
-          },
-          {
-            src: "/images/vic/horizonte/salao-de-festas.webp",
-            label: "Salão de Festas",
-            category: "Lazer",
-          },
-          {
-            src: "/images/vic/horizonte/espaco-fitness.webp",
-            label: "Espaço Fitness",
-            category: "Lazer",
-          },
-          {
-            src: "/images/vic/horizonte/planta-tipo.webp",
-            label: "Planta Tipo com Varanda",
-            category: "Planta",
-          },
-          {
-            src: "/images/vic/horizonte/planta-terreo.webp",
-            label: "Planta Térreo com Área Privativa",
-            category: "Planta",
-          },
-        ],
-        whatsappMessage:
-          "Olá, Vagner! Vi no seu site o empreendimento ECO VIC HORIZONTE em Franco da Rocha e gostaria de fazer uma simulação.",
+        programTags: ["Minha Casa Minha Vida", "HIS 1 e 2 · HMP"],
+        campaign: {
+          name: "Esquenta Blue Friday",
+          validFrom: "", // [CONFIRMAR]
+          validUntil: "", // [CONFIRMAR]
+          priceHighlight: "A partir de R$ 199 mil",
+          artSrc: "/assets/aistudio/WhatsApp_Image_2026-11-01_at_21.38.58_4e87baf2.jpeg",
+          conditions: [
+            { label: "Unidades residenciais", price: "A partir de R$ 199 mil", detail: "Parcelamento em até 60x (consulte condições)" },
+          ],
+        },
       },
       {
         id: "eco-vic-panorama",
+        propertyType: "Apartamento",
         name: "Eco Vic Panorama",
-        line: "franco-da-rocha",
+        region: "franco-da-rocha",
         builder: "VIC",
-        region: "Vila Olinda · Franco da Rocha, SP",
-        badge: "100% Vendido",
-        soldOut: true,
-        priceHighlight: "100% Vendido · Plantas de 47,22 m² a 55,16 m²",
-        conditionSummary: "Empreendimento 100% vendido · Consulte opções semelhantes em Franco da Rocha",
-        description:
-          "Localizado na Rua Campos Sales, S/N (Vila Olinda, Franco da Rocha), o Eco Vic Panorama teve todas as suas unidades comercializadas (100% vendido). Fale com Vagner Costa para conhecer o Eco Vic Horizonte e outras opções disponíveis na região.",
-        conditions: [
-          {
-            label: "Status de Vendas",
-            price: "100% Vendido",
-            detail: "Unidades esgotadas · Consulte opções semelhantes com Vagner Costa",
-          },
-        ],
+        neighborhood: "Vila Olinda · Franco da Rocha",
+        status: "vendido",
+        summary: "Todas as unidades já foram vendidas.",
         highlights: [
-          "Empreendimento com 100% das unidades vendidas",
-          "Apartamentos amplos de 47,22 m² a 55,16 m² com varanda",
-          "Acesso por biometria digital na portaria e na entrada das torres",
-          "Lazer completo: Piscina, Quadra Esportiva, Espaço Gourmet, Salão de Festas, Fitness, Playground e Pet Place",
+          "Apartamentos de 47,22 m² a 55,16 m² com varanda",
+          "Biometria na portaria e na entrada das torres",
         ],
-        programTags: ["100% Vendido", "Franco da Rocha", "47 m² a 55 m²"],
-        imageSrc: "/images/vic/panorama/lazer-geral.webp",
-        imageAlt: "Empreendimento Eco Vic Panorama em Franco da Rocha — 100% Vendido",
-        imagePosition: "object-center",
-        gallery: [
-          {
-            src: "/images/vic/panorama/lazer-geral.webp",
-            label: "Implantação do Lazer",
-            category: "Perspectiva",
-          },
-          {
-            src: "/images/vic/panorama/fachada-diurna.webp",
-            label: "Fachada Diurna",
-            category: "Fachada",
-          },
-          {
-            src: "/images/vic/panorama/fachada-noturna.webp",
-            label: "Fachada Noturna",
-            category: "Fachada",
-          },
-          {
-            src: "/images/vic/panorama/portaria-conceito.webp",
-            label: "Portaria (Imagem Conceitual)",
-            category: "Conceito",
-          },
-          {
-            src: "/images/vic/panorama/piscina-conceito.webp",
-            label: "Piscina (Imagem Conceitual)",
-            category: "Conceito",
-          },
-          {
-            src: "/images/vic/panorama/quadra-conceito.webp",
-            label: "Quadra Esportiva (Imagem Conceitual)",
-            category: "Conceito",
-          },
-          {
-            src: "/images/vic/panorama/espaco-gourmet-conceito.webp",
-            label: "Espaço Gourmet (Imagem Conceitual)",
-            category: "Conceito",
-          },
-          {
-            src: "/images/vic/panorama/salao-de-festa-conceito.webp",
-            label: "Salão de Festas (Imagem Conceitual)",
-            category: "Conceito",
-          },
-          {
-            src: "/images/vic/panorama/espaco-fitness-conceito.webp",
-            label: "Espaço Fitness (Imagem Conceitual)",
-            category: "Conceito",
-          },
-          {
-            src: "/images/vic/panorama/piscina.webp",
-            label: "Piscina Adulto e Infantil",
-            category: "Lazer",
-          },
-          {
-            src: "/images/vic/panorama/quadra.webp",
-            label: "Quadra Esportiva",
-            category: "Lazer",
-          },
-          {
-            src: "/images/vic/panorama/espaco-gourmet.webp",
-            label: "Espaço Gourmet",
-            category: "Lazer",
-          },
-          {
-            src: "/images/vic/panorama/salao-de-festas.webp",
-            label: "Salão de Festas",
-            category: "Lazer",
-          },
-          {
-            src: "/images/vic/panorama/fitness.webp",
-            label: "Espaço Fitness",
-            category: "Lazer",
-          },
-          {
-            src: "/images/vic/panorama/playground.webp",
-            label: "Playground",
-            category: "Lazer",
-          },
-          {
-            src: "/images/vic/panorama/decorado-sala.jpg",
-            label: "Sala e Cozinha do Decorado",
-            category: "Decorado",
-          },
-          {
-            src: "/images/vic/panorama/decorado-quarto.jpg",
-            label: "Quarto de Casal do Decorado",
-            category: "Decorado",
-          },
-          {
-            src: "/images/vic/panorama/planta-tipo.webp",
-            label: "Planta Tipo (47,22 m² a 55,16 m²)",
-            category: "Planta",
-          },
-          {
-            src: "/images/vic/panorama/implantacao.webp",
-            label: "Implantação Geral do Condomínio",
-            category: "Planta",
-          },
-        ],
-        whatsappMessage:
-          "Olá, Vagner! Vi no seu site que o ECO VIC PANORAMA está 100% vendido e gostaria de conhecer empreendimentos semelhantes disponíveis com você.",
+        programTags: ["100% vendido"],
+        coverSrc: "/images/vic/panorama/fachada-diurna.webp",
       },
-    ],
+    ] as DevelopmentItem[],
+  },
+
+  steps: {
+    kicker: "Como funciona",
+    title: "Do primeiro oi até as chaves.",
+    items: [
+      {
+        title: "Conversa",
+        description:
+          "Você conta o que procura, e o Vagner apresenta as opções que fazem sentido para a sua região e o seu orçamento.",
+      },
+      {
+        title: "Simulação",
+        description:
+          "Juntos, vocês simulam parcelas, entrada, FGTS e Minha Casa Minha Vida para o seu perfil.",
+      },
+      {
+        title: "Aprovação",
+        description:
+          "O Vagner orienta a documentação e acompanha a análise de crédito no banco.",
+      },
+      {
+        title: "Contrato e chaves",
+        description:
+          "Você assina sabendo o que está assinando, com acompanhamento até a entrega.",
+      },
+    ] as StepItem[],
+  },
+
+  faq: {
+    kicker: "Dúvidas comuns",
+    title: "Antes de comprar, é normal perguntar.",
+    items: [
+      {
+        question: "O que é o Minha Casa Minha Vida?",
+        answer:
+          "É o programa habitacional do Governo Federal, com financiamento pela CAIXA. O enquadramento depende da renda da família e é definido pelo banco. Na simulação, o Vagner confere com você em qual faixa você se encaixa.",
+      },
+      {
+        question: "Posso usar o FGTS?",
+        answer:
+          "Em muitos casos, sim, mas depende das regras do FGTS e da sua situação. Marque na busca que pensa em usar, e o Vagner confere com você.",
+      },
+      {
+        question: "O que querem dizer HIS e HMP?",
+        answer:
+          "São categorias da Prefeitura de São Paulo: Habitação de Interesse Social (HIS 1 e HIS 2) e Habitação de Mercado Popular (HMP). Cada uma tem limites de renda próprios, e isso define quem pode comprar cada unidade.",
+      },
+      {
+        question: "Os preços do site estão atualizados?",
+        answer:
+          "Um preço de campanha só aparece aqui enquanto a campanha está valendo, e sempre com a data. Quando não aparece preço, peça a tabela atual ao Vagner. Valores e condições dependem da disponibilidade de unidades e da análise de crédito.",
+      },
+      {
+        question: "A simulação tem compromisso?",
+        answer: "Não. Você conversa, entende os números e decide com calma.",
+      },
+    ] as FaqItem[],
   },
 
   about: {
-    kicker: "ATENDIMENTO PERSONALIZADO",
-    title: "Uma conversa pode transformar seus próximos passos.",
-    description:
-      "Cada conquista começa com uma decisão segura. Vagner Costa atua na apresentação das melhores oportunidades em casas e apartamentos — na planta ou prontos — com simulações claras e acompanhamento completo em cada etapa.",
-    secondParagraph:
-      "Trabalhando com empreendimentos de grandes construtoras como Longitude e VIC em São Paulo e Franco da Rocha, o foco é encontrar a condição de pagamento e a localização que realmente fazem sentido para você.",
-    portraitImageSrc: "/images/vagner-costa-portrait.png",
-    portraitImageAlt: "Vagner Costa — Soluções Imobiliárias",
-    portraitCaption: "Vagner Costa · Corretor de Imóveis",
-  },
-
-  journey: {
-    kicker: "COMO FUNCIONA",
-    title: "Da primeira conversa às chaves do seu imóvel.",
-    steps: [
-      {
-        number: "01",
-        title: "ESCOLHER",
-        description:
-          "Explore os empreendimentos disponíveis e identifique a região, metragem e faixa de valor ideais para você.",
-      },
-      {
-        number: "02",
-        title: "SIMULAR",
-        description:
-          "Chame o Vagner no WhatsApp para simular parcelas, subsídios do Minha Casa Minha Vida e condições de entrada para o seu perfil.",
-      },
-      {
-        number: "03",
-        title: "CONQUISTAR",
-        description:
-          "Receba orientação em cada etapa de aprovação junto à CAIXA e assine seu contrato com total segurança.",
-      },
+    kicker: "Quem vai te atender",
+    title: "Vagner Costa, corretor de imóveis.",
+    paragraphs: [
+      "Vagner apresenta casas e apartamentos, na planta e prontos, com simulações claras e acompanhamento em cada etapa da compra.",
+      "Trabalha com empreendimentos da Longitude, em São Paulo, e da VIC, em Franco da Rocha. O foco é achar a condição de pagamento e a localização que fazem sentido para você.",
     ],
   },
 
   finalCta: {
-    kicker: "SIMULAÇÃO SEM COMPROMISSO · FALE COM VAGNER",
-    headline: "O próximo capítulo começa com uma escolha.",
+    headline: "Pronto para dar o próximo passo?",
     description:
-      "Fale diretamente com Vagner Costa, faça uma simulação personalizada e descubra qual empreendimento oferece a melhor condição para o seu momento.",
-    buttonLabel: "ME CHAME NO WHATSAPP · FAZER SIMULAÇÃO",
+      "Mande uma mensagem. O Vagner responde e combina a simulação com você.",
+    buttonLabel: "Chamar o Vagner no WhatsApp",
   },
 
   footer: {
     disclaimer:
-      "Página oficial de atendimento e consultoria imobiliária de Vagner Costa. Valores e condições sujeitos à disponibilidade de unidades e análise de crédito.",
-    copyrightYear: new Date().getFullYear(),
+      "Valores e condições sujeitos à disponibilidade de unidades e à análise de crédito. Imagens dos empreendimentos são ilustrativas e fornecidas pelas construtoras.",
+    privacy:
+      "Este site não coleta dados pessoais. O contato acontece pelo WhatsApp, por iniciativa sua.",
   },
 };
 
-export function buildWhatsAppUrl(phoneNumber: string, message: string): string {
-  const cleanPhone = phoneNumber.replace(/\D/g, "");
-  const encodedMessage = encodeURIComponent(message);
-  return `https://wa.me/${cleanPhone}?text=${encodedMessage}`;
+/** Monta o link do WhatsApp com a mensagem já escrita. */
+export function buildWhatsAppUrl(message: string): string {
+  const cleanPhone = siteConfig.contact.whatsappNumber.replace(/\D/g, "");
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+}
+
+/** Converte "AAAA-MM-DD" em data local (fim do dia quando endOfDay). */
+function parseDay(value: string, endOfDay: boolean): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const date = endOfDay
+    ? new Date(year, month, day, 23, 59, 59)
+    : new Date(year, month, day, 0, 0, 0);
+  // Recusa datas impossíveis (ex.: 2026-11-31), que o JavaScript empurraria para o mês seguinte.
+  if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) return null;
+  return date;
+}
+
+/** A campanha só vale com as duas datas preenchidas e hoje dentro delas. */
+export function isCampaignActive(
+  campaign: Campaign | undefined,
+  today: Date = new Date()
+): boolean {
+  if (!campaign) return false;
+  const from = parseDay(campaign.validFrom, false);
+  const until = parseDay(campaign.validUntil, true);
+  if (!from || !until) return false;
+  return today >= from && today <= until;
+}
+
+/** "2026-12-31" vira "31/12/2026". */
+export function formatDay(value: string): string {
+  const date = parseDay(value, false);
+  return date ? date.toLocaleDateString("pt-BR") : "";
 }
