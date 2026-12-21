@@ -5,7 +5,7 @@ import { useNow, photosOf, whatsappFor } from "../lib/listing";
 import { onInternalLinkClick, propertyPath } from "../router";
 import { WhatsAppIcon } from "../components/SocialIcons";
 
-const Gallery: React.FC<{ photos: { src: string; label: string }[]; name: string }> = ({ photos, name }) => {
+const Gallery: React.FC<{ photos: { src: string; label: string }[]; name: string; note?: string }> = ({ photos, name, note }) => {
   const [index, setIndex] = useState(0);
   const count = photos.length;
 
@@ -20,7 +20,10 @@ const Gallery: React.FC<{ photos: { src: string; label: string }[]; name: string
   const current = photos[Math.min(index, count - 1)];
   return (
     <figure className="relative h-full min-h-[280px] w-full bg-[#0B1E3D]">
-      <img src={current.src} alt={current.label} className="absolute inset-0 h-full w-full object-cover" />
+      <img src={current.src} alt={note ? `${current.label}, ${note.toLowerCase()}` : current.label} className="absolute inset-0 h-full w-full object-cover" />
+      {note && (
+        <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-[11px] text-white">{note}</span>
+      )}
       {count > 1 && (
         <>
           <button
@@ -146,7 +149,7 @@ export const PropertyPage: React.FC<{ id: string }> = ({ id }) => {
         </div>
 
         <div className="relative min-h-[320px] lg:min-h-[520px]">
-          <Gallery key={item.id} photos={photos} name={item.name} />
+          <Gallery key={item.id} photos={photos} name={item.name} note={item.imageNote} />
         </div>
       </div>
 

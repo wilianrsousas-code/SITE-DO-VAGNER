@@ -56,6 +56,8 @@ export interface DevelopmentItem {
   campaign?: Campaign;
   coverSrc?: string;
   gallery?: DevelopmentGalleryImage[];
+  /** Aviso mostrado sobre as fotos (ex.: perspectivas da construtora). */
+  imageNote?: string;
 }
 
 export interface FaqItem {
@@ -210,7 +212,7 @@ export const siteConfig = {
         name: "Longitude Estação Freguesia",
         region: "sao-paulo",
         builder: "Longitude",
-        neighborhood: "Freguesia · São Paulo",
+        neighborhood: "Freguesia do Ó · Zona Norte de São Paulo",
         status: "disponivel",
         summary: "Apartamentos com e sem varanda, com financiamento pela CAIXA.",
         highlights: [
@@ -219,6 +221,15 @@ export const siteConfig = {
           "Unidades HIS 1 e HIS 2 (Prefeitura de São Paulo)",
         ],
         programTags: ["Minha Casa Minha Vida", "HIS 1 e 2"],
+        imageNote: "Imagens ilustrativas da Longitude",
+        gallery: [
+          { src: "https://cdn.longitude.com.br/2026/04/16/11/19/0fdf7ba5d431285b4607ea35b14377aae36d6788.webp", label: "Fachada" },
+          { src: "https://cdn.longitude.com.br/2026/04/16/11/19/4f3fbb67257f6bd0bce137fe997a50c244716a71.webp", label: "Portaria" },
+          { src: "https://cdn.longitude.com.br/2026/04/16/11/19/d6271669261d9d5ad67dbd3b5a8f2d36abd03cf4.webp", label: "Rooftop" },
+          { src: "https://cdn.longitude.com.br/2026/04/16/11/19/3347d4cb36193364d175f26a42b969912d70af3e.webp", label: "Espaço de convivência" },
+          { src: "https://cdn.longitude.com.br/2026/04/16/11/19/7864bc32fecc763b83171a18ff205dbd18f04eca.webp", label: "Academia" },
+          { src: "https://cdn.longitude.com.br/2026/04/16/11/19/b189752c0a5adb55ed33938ffbff76ed4f55db09.webp", label: "Coworking" },
+        ],
         campaign: {
           name: "Esquenta Blue Friday",
           validFrom: "", // [CONFIRMAR] primeiro dia da campanha
@@ -238,7 +249,7 @@ export const siteConfig = {
         name: "Longitude Tietê",
         region: "sao-paulo",
         builder: "Longitude",
-        neighborhood: "Tietê · São Paulo",
+        neighborhood: "Vila Pirituba · Zona Norte de São Paulo",
         status: "disponivel",
         summary: "Studios e apartamentos sem varanda, com financiamento pela CAIXA.",
         highlights: [
@@ -247,6 +258,15 @@ export const siteConfig = {
           "Unidades HIS 2 (Prefeitura de São Paulo)",
         ],
         programTags: ["Minha Casa Minha Vida", "HIS 2"],
+        imageNote: "Imagens ilustrativas da Longitude",
+        gallery: [
+          { src: "https://cdn.longitude.com.br/2026/01/29/10/50/0ba5262bdbf688927ee530a01b091617e6b29352.webp", label: "Fachada" },
+          { src: "https://cdn.longitude.com.br/2026/01/29/10/51/b2eea7840a1cc4eff719093694faaa24ba515988.webp", label: "Prédio no bairro" },
+          { src: "https://cdn.longitude.com.br/2026/01/29/10/50/9cb79802de1aef8e6ea4ee4c3571d5ff672d6b89.webp", label: "Portaria" },
+          { src: "https://cdn.longitude.com.br/2026/01/29/10/50/00f1a7a92ae92db38d55e232f588f3d6baae554c.webp", label: "Praça de convivência" },
+          { src: "https://cdn.longitude.com.br/2026/01/29/10/50/00efd1d04e6b4bcb9533b4c0484955446777e51a.webp", label: "Lounge" },
+          { src: "https://cdn.longitude.com.br/2026/01/29/10/50/05d77c02a80905845e6c55a44d9f2697bb848132.webp", label: "Brinquedoteca" },
+        ],
         campaign: {
           name: "Esquenta Blue Friday",
           validFrom: "", // [CONFIRMAR]
@@ -265,7 +285,7 @@ export const siteConfig = {
         name: "Longitude Rio Branco",
         region: "sao-paulo",
         builder: "Longitude",
-        neighborhood: "Rio Branco · São Paulo",
+        neighborhood: "Santa Ifigênia · Centro de São Paulo",
         status: "disponivel",
         summary: "Unidades com financiamento pela CAIXA, na região central de São Paulo.",
         highlights: [
@@ -273,6 +293,15 @@ export const siteConfig = {
           "Unidades HIS 1 e HIS 2 (Prefeitura de São Paulo)",
         ],
         programTags: ["Minha Casa Minha Vida", "HIS 1 e 2"],
+        imageNote: "Imagens ilustrativas da Longitude",
+        gallery: [
+          { src: "https://cdn.longitude.com.br/2025/10/23/17/28/e6ddccb6d1940b309924d4aadbb7ab30f0a3e3d7.webp", label: "Fachada" },
+          { src: "https://cdn.longitude.com.br/2025/10/23/17/28/b38d22891d0bc46fc3dfab3bc6768236c221629b.webp", label: "Portaria" },
+          { src: "https://cdn.longitude.com.br/2025/10/23/17/28/1a6ca69036cd1831195b4029b23d3d01be881aed.webp", label: "Piscina" },
+          { src: "https://cdn.longitude.com.br/2025/10/23/17/28/1670475a7b8a82ba361cebad0017fe21e38ccd4e.webp", label: "Academia" },
+          { src: "https://cdn.longitude.com.br/2025/10/23/17/28/66cd473dc903b544edab8ecdfc396c4b4338fa0f.webp", label: "Coworking" },
+          { src: "https://cdn.longitude.com.br/2025/10/23/17/28/fb82e575f4d2a48f3ed9df392cea73d6c3b24b71.webp", label: "Salão de festas" },
+        ],
         campaign: {
           name: "Esquenta Blue Friday",
           validFrom: "", // [CONFIRMAR]
@@ -303,6 +332,15 @@ export const siteConfig = {
           "Unidades HIS 1 e HMP (Prefeitura de São Paulo)",
         ],
         programTags: ["Minha Casa Minha Vida", "HIS 1 · HMP"],
+        imageNote: "Imagens ilustrativas da Longitude",
+        gallery: [
+          { src: "https://cdn.longitude.com.br/2026/09/25/17/39/d3f85c4c6a1889b42998e348ca4373fea9d47e59.webp", label: "Fachada" },
+          { src: "https://cdn.longitude.com.br/2026/09/25/17/39/c4d73aa56a28968a7a88929287d74772e03f0760.webp", label: "Fachada, outro ângulo" },
+          { src: "https://cdn.longitude.com.br/2026/07/22/17/07/238adbf69a9304af5f4006dba310e4b9c892002c.webp", label: "Portaria" },
+          { src: "https://cdn.longitude.com.br/2026/07/29/14/42/69fa0fc8614cab612b2639d9f6efc1e03bb8714e.webp", label: "Academia" },
+          { src: "https://cdn.longitude.com.br/2026/07/22/17/07/0fd8944d928e7a73c759b24072c2bcf40149d603.webp", label: "Churrasqueira" },
+          { src: "https://cdn.longitude.com.br/2026/07/29/14/42/cb869ca41054cf440442d2451e8c189f7b180fa2.webp", label: "Playground" },
+        ],
         campaign: {
           name: "Esquenta Blue Friday",
           validFrom: "", // [CONFIRMAR]
@@ -320,7 +358,7 @@ export const siteConfig = {
         name: "Longitude Città",
         region: "sao-paulo",
         builder: "Longitude",
-        neighborhood: "São Paulo",
+        neighborhood: "Cidade Tiradentes · Zona Leste de São Paulo",
         status: "disponivel",
         summary: "Unidades residenciais com financiamento pela CAIXA.",
         highlights: [
@@ -328,6 +366,14 @@ export const siteConfig = {
           "Unidades HIS 1, HIS 2 e HMP (Prefeitura de São Paulo)",
         ],
         programTags: ["Minha Casa Minha Vida", "HIS 1 e 2 · HMP"],
+        imageNote: "Imagens ilustrativas da Longitude",
+        gallery: [
+          { src: "https://cdn.longitude.com.br/2025/09/08/15/29/bd7cf83429b39b9d047aaf2749bced19ddee26d9.webp", label: "Fachada" },
+          { src: "https://cdn.longitude.com.br/2025/09/08/15/29/b9b1b153b399f70325530e6a33977c003dce38da.webp", label: "Portaria" },
+          { src: "https://cdn.longitude.com.br/2025/09/08/15/29/e221e3648f89cacbad06dc28960a399ae162f686.webp", label: "Quadra" },
+          { src: "https://cdn.longitude.com.br/2025/09/08/15/29/e63e30b09d767251576e2c9d185c1c82f9ca2b72.webp", label: "Bicicletário" },
+          { src: "https://cdn.longitude.com.br/2025/09/08/15/29/e6671739b72dddfd8d1740696cef0a95a5d87541.webp", label: "Oficina de bricolagem" },
+        ],
         campaign: {
           name: "Esquenta Blue Friday",
           validFrom: "", // [CONFIRMAR]
