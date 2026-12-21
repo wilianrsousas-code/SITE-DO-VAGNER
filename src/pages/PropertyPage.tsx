@@ -20,7 +20,7 @@ const Gallery: React.FC<{ photos: { src: string; label: string }[]; name: string
   const current = photos[Math.min(index, count - 1)];
   return (
     <figure className="relative h-full min-h-[280px] w-full bg-[#0B1E3D]">
-      <img src={current.src} alt={note ? `${current.label}, ${note.toLowerCase()}` : current.label} className="absolute inset-0 h-full w-full object-cover" />
+      <img src={current.src} referrerPolicy="no-referrer" alt={note ? `${current.label}, ${note.toLowerCase()}` : current.label} className="absolute inset-0 h-full w-full object-cover" />
       {note && (
         <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-[11px] text-white">{note}</span>
       )}

@@ -20,6 +20,7 @@ export const ListingCard: React.FC<{ item: DevelopmentItem; now: Date }> = ({ it
         {cover ? (
           <img
             src={cover}
+            referrerPolicy="no-referrer"
             alt={isArt ? `Arte da campanha do ${item.name}` : `Imagem ilustrativa do ${item.name}`}
             loading="lazy"
             decoding="async"
