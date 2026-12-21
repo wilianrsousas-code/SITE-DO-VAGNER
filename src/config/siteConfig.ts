@@ -444,9 +444,12 @@ function parseDay(value: string, endOfDay: boolean): Date | null {
   const year = Number(match[1]);
   const month = Number(match[2]) - 1;
   const day = Number(match[3]);
-  return endOfDay
+  const date = endOfDay
     ? new Date(year, month, day, 23, 59, 59)
     : new Date(year, month, day, 0, 0, 0);
+  // Recusa datas impossíveis (ex.: 2026-11-31), que o JavaScript empurraria para o mês seguinte.
+  if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) return null;
+  return date;
 }
 
 /** A campanha só vale com as duas datas preenchidas e hoje dentro delas. */

@@ -12,6 +12,25 @@ import { WhatsAppIcon } from "./SocialIcons";
 
 type Filter = "todos" | RegionId;
 
+/** Data atual que se renova a cada minuto e quando a aba volta a ficar visível,
+ *  para uma campanha vencida sumir mesmo com a página aberta. */
+function useNow(): Date {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    const id = window.setInterval(tick, 60_000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") tick();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, []);
+  return now;
+}
+
 function whatsappFor(item: DevelopmentItem) {
   return buildWhatsAppUrl(
     `Olá, Vagner! Vi no seu site o ${item.name} e quero saber a tabela atual e fazer uma simulação.`
@@ -41,10 +60,10 @@ const CardMedia: React.FC<{ item: DevelopmentItem; active: boolean }> = ({ item,
   );
 };
 
-const DevelopmentModal: React.FC<{ item: DevelopmentItem; onClose: () => void }> = ({ item, onClose }) => {
+const DevelopmentModal: React.FC<{ item: DevelopmentItem; now: Date; onClose: () => void }> = ({ item, now, onClose }) => {
   const [index, setIndex] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const active = isCampaignActive(item.campaign);
+  const active = isCampaignActive(item.campaign, now);
   const gallery = item.gallery ?? (item.coverSrc ? [{ src: item.coverSrc, label: item.name }] : []);
   const current = gallery[index];
 
@@ -200,6 +219,7 @@ export const DevelopmentsSection: React.FC = () => {
   const [filter, setFilter] = useState<Filter>("todos");
   const [selected, setSelected] = useState<DevelopmentItem | null>(null);
   const closeModal = useCallback(() => setSelected(null), []);
+  const now = useNow();
 
   const available = developments.items.filter((i) => i.status === "disponivel");
   const sold = developments.items.filter((i) => i.status === "vendido");
@@ -241,7 +261,7 @@ export const DevelopmentsSection: React.FC = () => {
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => {
-            const active = isCampaignActive(item.campaign);
+            const active = isCampaignActive(item.campaign, now);
             const galleryCount = item.gallery?.length ?? 0;
             return (
               <article key={item.id} className="group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#0F2952]/10">
@@ -324,7 +344,7 @@ export const DevelopmentsSection: React.FC = () => {
         )}
       </div>
 
-      {selected && <DevelopmentModal item={selected} onClose={closeModal} />}
+      {selected && <DevelopmentModal item={selected} now={now} onClose={closeModal} />}
     </section>
   );
 };
